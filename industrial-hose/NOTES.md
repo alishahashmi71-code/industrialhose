@@ -52,3 +52,9 @@
 
 - Removed the `.aih-type-card-icon` emoji divs (💨 💧 🧼 🔥 ⛏️) from all five cards, per request.
 - Fixed the "Common Types" sublabel color on the two navy cards (Fluid Transfer, High Temperature): the previous teal `#007b85` on the `#1E2F5C` navy card background comes out to roughly 2.6:1 contrast, well under the 4.5:1 minimum for legible text, so it read as muddy/low-contrast. Changed to white `#ffffff` on those two cards only, matching the already-white h3 and list text on the same navy background. Teal `#007b85` is kept for the sublabel on the three light cards, where it has good contrast.
+
+## Round 6 (2026-07-20)
+
+**Changed:** `modules/module-03-hose-types.html` (Explore Industrial Hose Types)
+
+- Correction to Round 4/5: the `.aih-type-card--navy` cards (Fluid Transfer, High Temperature) do not actually render a navy card background, so the white h3/description/sublabel/list text applied on the assumption of a dark card background was wrong. Reverted those two cards to the same treatment as the three light cards: h3 black `#000000`, description gray `#616161`, sublabel teal `#007b85`, list black `#000000`. All five cards are now styled identically.
