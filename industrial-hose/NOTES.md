@@ -58,3 +58,14 @@
 **Changed:** `modules/module-03-hose-types.html` (Explore Industrial Hose Types)
 
 - Correction to Round 4/5: the `.aih-type-card--navy` cards (Fluid Transfer, High Temperature) do not actually render a navy card background, so the white h3/description/sublabel/list text applied on the assumption of a dark card background was wrong. Reverted those two cards to the same treatment as the three light cards: h3 black `#000000`, description gray `#616161`, sublabel teal `#007b85`, list black `#000000`. All five cards are now styled identically.
+
+## Round 7 (2026-07-20)
+
+**Changed:** `modules/module-05-matched-fabrication.html` (Matched to Your Application + Fabrication and Support)
+
+- Removed the `.aih-info-card-icon` emoji divs (🎯 🔧) from both cards, per request.
+- Fonts: added explicit `din-2014` stack to the eyebrow, h2, lead paragraph, both card `h3` titles, both `.intro`/`.closer` paragraphs, and both bullet lists (the card h3/intro/list/closer elements had no inline styling at all, same situation as module 3's cards, so the guide's rules were applied directly as inline overrides).
+- Colors: off-brand teal `#007680` eyebrow -> `#007b85`; off-brand navy `#1b0f3a` on the h2 -> `#000000` (headings on white sections are black); non-palette gray `#666` on the lead paragraph -> approved ramp gray `#757575`. Card h3 titles set to black `#000000` (no navy/dark variant class on `.aih-info-card`, so no dark-background guesswork this time); intro/closer paragraphs and list items set to approved grays/black to match the card pattern used in module 3.
+- Weights: eyebrow bumped `600` -> `700`; h2 dropped from `font-weight: 800` (unsupported by the Typekit kit) to `700`; both card h3 titles capped at `700`.
+- Sizing: h2 changed from fixed `40px` to responsive `clamp(1.75rem, 4vw, 2.5rem)` (2.5rem = 40px, desktop size unchanged).
+- Image, overlay badge ("500+ Hose Shop Locations"), and layout untouched.
