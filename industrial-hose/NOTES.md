@@ -69,3 +69,13 @@
 - Weights: eyebrow bumped `600` -> `700`; h2 dropped from `font-weight: 800` (unsupported by the Typekit kit) to `700`; both card h3 titles capped at `700`.
 - Sizing: h2 changed from fixed `40px` to responsive `clamp(1.75rem, 4vw, 2.5rem)` (2.5rem = 40px, desktop size unchanged).
 - Image, overlay badge ("500+ Hose Shop Locations"), and layout untouched.
+
+## Round 8 (2026-07-20)
+
+**Changed:** `modules/module-07-video-carousel.html` (Video Carousel)
+
+- Marked "reused from parent page." Only one inline style existed in the whole module: the h2's inner span hardcoded off-brand navy `#1b0f3a`. Changed to black `#000000` (headings on light sections are black, and `#1b0f3a` is an explicitly banned legacy value) and added the `din-2014` font-family stack to that same span.
+- Left the subtitle, video card titles/descriptions/categories, carousel nav buttons, and scroll indicator untouched — no inline styles or banned values present, and this is a reused functional component (same caution as the module-06 map/directory: no guessing at colors for a component that already works elsewhere).
+- **Unrelated bug fixed while in the file:** all five YouTube iframe `src` attributes contained stray Markdown link syntax (e.g. `src="//[www.youtube.com/embed/opcOGwCZWcQ](https://www.youtube.com/embed/opcOGwCZWcQ)"`), which is invalid and would have broken every video embed. Cleaned up to plain URLs (`//www.youtube.com/embed/opcOGwCZWcQ`). Flagging this since it's outside the font/color/button scope of this task.
+
+**Pending:** Module 6 (interactive map with tabs) was not yet completed — need to revisit and push it.
