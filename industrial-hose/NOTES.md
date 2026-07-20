@@ -45,3 +45,10 @@
   - `font-family` forced to the `din-2014` stack and `font-weight` capped at `700` on every text element above, since the kit has no 800/900 weight.
 - Only font-family, font-weight, and color were added inline; existing font-size, margin, and layout spacing were left to the CSS classes, so no layout/sizing changed.
 - **Follow-up needed:** please share HEAD.html so these class definitions can be checked/cleaned up directly instead of relying on inline overrides — there may be redundant or conflicting rules there now that every text element also carries an inline override.
+
+## Round 5 (2026-07-20)
+
+**Changed:** `modules/module-03-hose-types.html` (Explore Industrial Hose Types)
+
+- Removed the `.aih-type-card-icon` emoji divs (💨 💧 🧼 🔥 ⛏️) from all five cards, per request.
+- Fixed the "Common Types" sublabel color on the two navy cards (Fluid Transfer, High Temperature): the previous teal `#007b85` on the `#1E2F5C` navy card background comes out to roughly 2.6:1 contrast, well under the 4.5:1 minimum for legible text, so it read as muddy/low-contrast. Changed to white `#ffffff` on those two cards only, matching the already-white h3 and list text on the same navy background. Teal `#007b85` is kept for the sublabel on the three light cards, where it has good contrast.
