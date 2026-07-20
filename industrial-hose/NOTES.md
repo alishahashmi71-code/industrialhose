@@ -21,3 +21,13 @@
 - Weight: bumped eyebrow from `font-weight: 600` to `700`.
 - Sizing: h2 changed from a fixed `40px` to the template-standard responsive `clamp(1.75rem, 4vw, 2.5rem)` (2.5rem = 40px, so desktop size is unchanged; it now scales down on smaller viewports).
 - Brand logo cards, links, and grid layout untouched.
+
+## Round 3 (2026-07-20)
+
+**Changed:** `modules/module-02-conditions.html` (Built for the Conditions You Work In)
+
+- Fonts: added explicit `din-2014` stack to the eyebrow, h2, h3, and both body paragraphs.
+- Colors: off-brand teal `#007680` eyebrow -> `#007b85`; off-brand navy `#1b0f3a` on both the h2 and h3 -> `#000000` (headings on white sections are black); non-palette gray `#666666` (18px lead paragraph) -> approved ramp gray `#757575` (600); non-palette gray `#555555` (16px supporting paragraph) -> approved ramp gray `#616161` (700).
+- Weights: eyebrow bumped `600` -> `700`; h3 dropped from `font-weight: 800` (unsupported by the Typekit kit, was rendering in Helvetica) to `700`.
+- Sizing: h2 changed from fixed `40px` to responsive `clamp(1.75rem, 4vw, 2.5rem)` (2.5rem = 40px, desktop size unchanged). h3 left at fixed `22px` since it doesn't correspond to a template clamp endpoint.
+- Applications list, image gallery, and layout untouched.
