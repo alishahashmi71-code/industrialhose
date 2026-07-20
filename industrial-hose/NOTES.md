@@ -31,3 +31,17 @@
 - Weights: eyebrow bumped `600` -> `700`; h3 dropped from `font-weight: 800` (unsupported by the Typekit kit, was rendering in Helvetica) to `700`.
 - Sizing: h2 changed from fixed `40px` to responsive `clamp(1.75rem, 4vw, 2.5rem)` (2.5rem = 40px, desktop size unchanged). h3 left at fixed `22px` since it doesn't correspond to a template clamp endpoint.
 - Applications list, image gallery, and layout untouched.
+
+## Round 4 (2026-07-20)
+
+**Changed:** `modules/module-03-hose-types.html` (Explore Industrial Hose Types)
+
+- This module ships with no inline styles at all (everything driven by classes: `.eyebrow`, `.lead`, `h2`/`h3`, `.aih-type-card`, `.aih-type-card--navy`, `.aih-type-card-desc`, `.aih-type-card-sublabel`, `.aih-type-card-list`) whose real definitions live in HEAD.html, which was not provided. Per direction, applied the style handout's rules directly as inline overrides so the module is correct regardless of what HEAD.html currently has (inline always wins the cascade):
+  - Section header: `.eyebrow` set to the standard teal `#007b85` / 700 / uppercase pattern used on every other module; `h2` set to black `#000000` / 700 / responsive `clamp(1.75rem, 4vw, 2.5rem)`; `.lead` set to approved gray `#757575`, matching modules 2 and 4.
+  - Card `h3` titles: black `#000000` on the three default (light) cards, white `#ffffff` on the two `.aih-type-card--navy` cards (Fluid Transfer, High Temperature), since navy is never a text color on light backgrounds and headings on dark sections must be white.
+  - Card description paragraphs: approved gray `#616161` on light cards, `rgba(255,255,255,0.88)` on navy cards (same alpha as the hero's secondary paragraph).
+  - "Common Types" sublabels: teal `#007b85` on every card (readable against both light and navy card backgrounds).
+  - Card bullet lists: black `#000000` text on light cards, white `#ffffff` on navy cards.
+  - `font-family` forced to the `din-2014` stack and `font-weight` capped at `700` on every text element above, since the kit has no 800/900 weight.
+- Only font-family, font-weight, and color were added inline; existing font-size, margin, and layout spacing were left to the CSS classes, so no layout/sizing changed.
+- **Follow-up needed:** please share HEAD.html so these class definitions can be checked/cleaned up directly instead of relying on inline overrides — there may be redundant or conflicting rules there now that every text element also carries an inline override.
